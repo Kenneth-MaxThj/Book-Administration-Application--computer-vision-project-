@@ -1,0 +1,15 @@
+{% extends 'layout/master.html'%}
+
+{% block content %}
+<div class="container mt-3">
+    <form action="/update/{{task.id}}" method="POST">
+        <h2>Book Update</h2>
+        <h3>{{ task.content }}</h3>
+        <p>{{ task.date_created.date() }}</p>
+        <p>Shelf Number: {{ task.shelf_number }}</p>
+        <input type="text" name="content" id="content">
+        <input type="number" name="shelfnumber" id="shelfnumber">
+        <input type="submit" value="Update Book">
+    </form>
+</div>
+{% endblock %}
