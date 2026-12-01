@@ -2,3 +2,5 @@ __pycache__/
 .vscode/
 env/
 instance/
+Dataset Buku/
+static/uploads/

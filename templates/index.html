@@ -2,12 +2,7 @@
 
 {% block content %}
 <div class="container mt-3">
-    <form action="/" method="POST">
-        <h2>Book Catalog</h2>
-        <input type="text" name="content" id="content">
-        <input type="number" name="shelfnumber" id="shelfnumber">
-        <input type="submit" value="Add Book">
-    </form>
+    <a href="/create" class="btn btn-info text-white">Add Book</a>
     <div class="content mt-3">
         <table class="table table-striped">
             <tr>
@@ -15,6 +10,8 @@
                 <th>Book Name</th>
                 <th>Book Index Date</th>
                 <th>Shelf Number</th>
+                <th>Author</th>
+                <th>Availability</th>
                 <th>Actions</th>
             </tr>
             {% for task in tasks %}
@@ -22,6 +19,8 @@
                 <td>{{ task.id }}</td>
                 <td>{{ task.content }}</td>
                 <td>{{ task.date_created.date() }}</td>
+                <td>{{ task.author }}</td>
+                <td>{{ task.book_status }}</td>
                 <td>{{ task.shelf_number }}</td>
                 <td>
                     <a href="/delete/{{task.id}}">Delete</a>

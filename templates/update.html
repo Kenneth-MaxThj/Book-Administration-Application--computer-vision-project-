@@ -3,13 +3,21 @@
 {% block content %}
 <div class="container mt-3">
     <form action="/update/{{task.id}}" method="POST">
-        <h2>Book Update</h2>
-        <h3>{{ task.content }}</h3>
-        <p>{{ task.date_created.date() }}</p>
-        <p>Shelf Number: {{ task.shelf_number }}</p>
-        <input type="text" name="content" id="content">
-        <input type="number" name="shelfnumber" id="shelfnumber">
-        <input type="submit" value="Update Book">
+        <h2>Input Book Form</h2>
+        <label for="" class="mt-3">Book Title</label>
+        <input type="text" name="content" id="content" value="{{task.content}}">
+        <br>
+        <label for="" class="mt-3">Book Author</label>
+        <input type="text" name="author" id="author" value="{{task.author}}">
+        <br>
+        <label for="" class="mt-3">Shelf Number</label>
+        <input type="number" name="shelfnumber" id="shelfnumber" value="{{task.shelf_number}}">
+        <br>
+        <label for="" class="mt-3">Availability Status: </label>
+        <input type="checkbox" name="available" id="available" value="1">
+        <label for="available">Available</label>
+        <br>
+        <input type="submit" value="Save Book" class="mt-3">
     </form>
 </div>
 {% endblock %}

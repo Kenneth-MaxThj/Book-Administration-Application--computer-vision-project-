@@ -4,3 +4,4 @@ opencv-contrib-python==4.12.0.88
 scikit-learn==1.7.2
 flask
 flask-sqlalchemy
+pytesseract
