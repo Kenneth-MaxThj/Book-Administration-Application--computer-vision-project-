@@ -4,13 +4,16 @@ from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 from ocrprocessor import processOCR
 from werkzeug.utils import secure_filename
+from processSearch import processVideo
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
 db = SQLAlchemy(app)
 
 UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
+TEMP_VIDEO_FOLDER = os.path.join(app.root_path, "static", "TempVideos")
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app.config["TEMP_VIDEO_FOLDER"] = TEMP_VIDEO_FOLDER
 
 class Todo(db.Model):
     id = db.Column(db.Integer, primary_key = True)
@@ -24,7 +27,7 @@ class Todo(db.Model):
         return '<Task %r>' % self.id
 
 with app.app_context():
-    db.drop_all()
+    # db.drop_all()
     db.create_all()
 
 @app.route('/', methods=['POST', 'GET'])
@@ -43,7 +46,7 @@ def create():
         if not task_content or not task_shelfnumber or not task_author or not task_book_cover_filename:
             return redirect('/')
         
-        new_task = Todo(content=task_content, shelf_number=task_shelfnumber, author=task_author, book_status=task_available)
+        new_task = Todo(content=task_content, shelf_number=task_shelfnumber, author=task_author, book_status=task_available, book_cover=task_book_cover_filename)
 
         try:
             db.session.add(new_task)
@@ -66,7 +69,28 @@ def createImage():
             result = processOCR(saved_path)
             return render_template('create.html', result=result, filename=filename)
     return redirect('/create')
-            
+
+@app.route('/search', methods=['POST', 'GET'])
+def search():
+    if request.method == "POST":
+        print("a")
+        file = request.files.get("videoFileInput")
+        if file and file.filename != "":
+            filename = secure_filename(file.filename)
+            saved_path = os.path.join(app.config["TEMP_VIDEO_FOLDER"], filename)
+            file.save(saved_path)
+            try:
+                searched_book_filename = processVideo(saved_path)
+                book = Todo.query.filter_by(book_cover=searched_book_filename).first()
+            finally:
+                if os.path.exists(saved_path):
+                    os.remove(saved_path)
+            if book:
+                return redirect(f'/update/{book.id}')
+            else:
+                return redirect('/')
+    else:
+        return render_template('search.html')
 
 @app.route('/delete/<int:id>')
 def delete(id):
