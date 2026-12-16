@@ -3,16 +3,17 @@
 {% block content %}
 <div class="container mt-3">
     <a href="/" class="btn btn-danger text-white">Go Back</a>
-    <form id="videoForm" action="/search" method="POST" enctype="multipart/form-data">
-        <input type="file" id="videoFileInput" name="videoFileInput" style="display: none;" required>
-        <div>
-            <video id="webcam" width="640" height="480" autoplay muted></video>
-        </div>
-        <button id="startBtn">Start Camera & Record</button>
-        <button type="button" id="stopBtn" disabled>Stop Recording</button>
-        <button type="submit" id="submitBtn" disabled>Submit Form</button>
-    </form>
-
+    <div class="container text-center">
+        <form id="videoForm" action="/search" method="POST" enctype="multipart/form-data">
+            <input type="file" id="videoFileInput" name="videoFileInput" style="display: none;" required>
+            <div>
+                <video id="webcam" width="640" height="480" autoplay muted></video>
+            </div>
+            <button id="startBtn" class="btn btn-success">Start Camera & Record</button>
+            <button type="button" id="stopBtn" class="btn btn-danger" disabled>Stop Recording</button>
+            <button type="submit" id="submitBtn" class="btn btn-success"disabled>Submit Form</button>
+        </form>
+    </div>
 </div>
 <script>
     const videoElement = document.getElementById('webcam');

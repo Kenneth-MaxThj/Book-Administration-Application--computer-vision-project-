@@ -2,8 +2,8 @@
 
 {% block content %}
 <div class="container mt-3">
-    <a href="/create" class="btn btn-info text-white">Add Book</a>
-    <a href="/search" class="btn btn-info text-white">Search Book</a>
+    <a href="/create" class="btn btn-success text-white">Add Book</a>
+    <a href="/search" class="btn btn-success text-white">Search Book</a>
     <div class="content mt-3">
         <table class="table table-striped">
             <tr>
@@ -24,9 +24,14 @@
                 <td>{{ task.book_status }}</td>
                 <td>{{ task.shelf_number }}</td>
                 <td>
-                    <a href="/delete/{{task.id}}">Delete</a>
-                    <br>
-                    <a href="/update/{{task.id}}">Update</a>
+                    <div class="row mt-3 mb-3">
+                        <div class="col">
+                            <a href="/update/{{task.id}}" class="btn btn-warning text-white">Update</a>
+                        </div>
+                        <div class="col">
+                            <a href="/delete/{{task.id}}" class="btn btn-danger">Delete</a>
+                        </div>
+                    </div>
                 </td>
             </tr>
             {% endfor %}
