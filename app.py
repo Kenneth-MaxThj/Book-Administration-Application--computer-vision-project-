@@ -88,7 +88,8 @@ def createImage():
             filename = secure_filename(file.filename)
             saved_path = os.path.join(app.config["UPLOAD_FOLDER"], filename)
             file.save(saved_path)
-            result = processOCR(saved_path)
+            # result = processOCR(saved_path) Cannot install tesseract ocr on vercel so its disabled there for now
+            result = ""
             return render_template('create.html', result=result, filename=filename)
     return redirect('/create')
 
