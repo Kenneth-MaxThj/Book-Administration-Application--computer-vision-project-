@@ -28,8 +28,10 @@ else:
 
 db = SQLAlchemy(app)
 
-UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
-TEMP_VIDEO_FOLDER = os.path.join(app.root_path, "static", "TempVideos")
+# UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
+# TEMP_VIDEO_FOLDER = os.path.join(app.root_path, "static", "TempVideos")
+UPLOAD_FOLDER = "/tmp/uploads"
+TEMP_VIDEO_FOLDER = "/tmp/TempVideos"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(TEMP_VIDEO_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
