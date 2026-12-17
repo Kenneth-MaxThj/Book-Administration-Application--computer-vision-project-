@@ -8,11 +8,30 @@ from processSearch import processVideo
 from processSearchORB import processVideoOrb
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
+turso_url = os.environ.get("AWESOMEDB_TURSO_DATABASE_URL")
+turso_token = os.environ.get("AWESOMEDB_TURSO_AUTH_TOKEN")
+
+if turso_url and turso_token:
+    turso_host = turso_url.removeprefix("libsql://")
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        f"sqlite+libsql://{turso_host}?secure=true"
+    )
+
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "connect_args": {
+            "auth_token": turso_token
+        }
+    }
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///test.db"
+
 db = SQLAlchemy(app)
 
 UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
 TEMP_VIDEO_FOLDER = os.path.join(app.root_path, "static", "TempVideos")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(TEMP_VIDEO_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["TEMP_VIDEO_FOLDER"] = TEMP_VIDEO_FOLDER
 
