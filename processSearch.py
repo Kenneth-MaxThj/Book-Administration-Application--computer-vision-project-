@@ -6,7 +6,7 @@ from collections import Counter
 def processVideo(path):
     MIN_MATCHES = 20
     start = os.times()
-    library_path = '/static/uploads'
+    library_path = 'static/uploads'
     sift = cv2.SIFT.create()
 
     index_params = dict(
