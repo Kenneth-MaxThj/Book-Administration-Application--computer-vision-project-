@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from ocrprocessor import processOCR
 from werkzeug.utils import secure_filename
 from processSearch import processVideo
+from processSearchORB import processVideoOrb
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
@@ -73,7 +74,6 @@ def createImage():
 @app.route('/search', methods=['POST', 'GET'])
 def search():
     if request.method == "POST":
-        print("a")
         file = request.files.get("videoFileInput")
         if file and file.filename != "":
             filename = secure_filename(file.filename)

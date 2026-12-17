@@ -1,8 +1,10 @@
 import cv2
 import numpy as np
 import pytesseract
+import os
 
 def processOCR(image_path):
+    start = os.times()
     img = cv2.imread(image_path)
     if img is None:
         print("Error: Could not load image. Check the file path.")
@@ -27,4 +29,7 @@ def processOCR(image_path):
             text = data['text'][i].strip()
             if text:
                 result += text + " "
+        end = os.times()
+        print(f"User CPU time: {end.user - start.user:.4f}s")
+        print(f"System CPU time: {end.system - start.system:.4f}s")
         return result
