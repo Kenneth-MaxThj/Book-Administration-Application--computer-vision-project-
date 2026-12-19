@@ -52,7 +52,7 @@ class Todo(db.Model):
         return '<Task %r>' % self.id
 
 with app.app_context():
-    db.drop_all()
+    # db.drop_all()
     db.create_all()
 
 @app.route('/', methods=['POST', 'GET'])
@@ -98,9 +98,10 @@ def createImage():
                     content_type=file.content_type
             )
             image_url = result.url
+            extractedText = ""
             # Cannot install tesseract ocr on vercel so its disabled there for now
-            # result = processOCR(saved_path)
-            return render_template('create.html', result=result, image_url=image_url)
+            # extractedText = processOCR(saved_path)
+            return render_template('create.html', extractedText=extractedText, image_url=image_url)
     return redirect('/create')
 
 @app.route('/search', methods=['POST', 'GET'])
@@ -143,8 +144,66 @@ def search():
 
                     except Exception as e:
                         print(f"Failed to download book {book.id}: {e}")
-
+                
                 searched_book_url = processVideo(
+                    video_path,
+                    library_images
+                )
+
+                if searched_book_url:
+                    book = Todo.query.filter_by(
+                        book_cover=searched_book_url
+                    ).first()
+
+                    if book:
+                        return redirect(f'/update/{book.id}')
+
+            return redirect('/')
+
+    return render_template('search.html')
+
+@app.route('/searchORB', methods=['POST', 'GET'])
+def searchORB():
+    if request.method == "POST":
+        file = request.files.get("videoFileInput")
+        if file and file.filename != "":
+            filename = secure_filename(file.filename)
+
+            with tempfile.TemporaryDirectory() as temp_dir:
+                video_path = os.path.join(temp_dir, filename)
+                file.save(video_path)
+
+                library_images = []
+
+                books = Todo.query.filter(Todo.book_cover.isnot(None)).all()
+
+                for book in books:
+                    try:
+                        image_result = blob.get_blob(
+                            book.book_cover,
+                            access="public"
+                        )
+
+                        extension = os.path.splitext(
+                            urlparse(book.book_cover).path
+                        )[1] or ".jpg"
+
+                        image_path = os.path.join(
+                            temp_dir,
+                            f"{book.id}{extension}"
+                        )
+
+                        with open(image_path, "wb") as image_file:
+                            image_file.write(image_result.body)
+
+                        library_images.append(
+                            (book.book_cover, image_path)
+                        )
+
+                    except Exception as e:
+                        print(f"Failed to download book {book.id}: {e}")
+                
+                searched_book_url = processVideoOrb(
                     video_path,
                     library_images
                 )

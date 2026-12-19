@@ -4,6 +4,7 @@
 <div class="container mt-3">
     <form action="/update/{{task.id}}" method="POST">
         <h2>Input Book Form</h2>
+        <img src="{{ task.book_cover }}" alt="Book cover">
         <label for="" class="mt-3">Book Title</label>
         <input type="text" name="content" id="content" value="{{task.content}}">
         <br>

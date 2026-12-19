@@ -1,0 +1,75 @@
+{% extends 'layout/master.html'%}
+
+{% block content %}
+<div class="container mt-3">
+    <h3>ORB-Based Searching</h3>
+    <a href="/" class="btn btn-danger text-white">Go Back</a>
+    <div class="container text-center">
+        <form id="videoForm" action="/searchORB" method="POST" enctype="multipart/form-data">
+            <input type="file" id="videoFileInput" name="videoFileInput" style="display: none;" required>
+            <div>
+                <video id="webcam" width="640" height="480" autoplay muted></video>
+            </div>
+            <button id="startBtn" class="btn btn-success">Start Camera & Record</button>
+            <button type="button" id="stopBtn" class="btn btn-danger" disabled>Stop Recording</button>
+            <button type="submit" id="submitBtn" class="btn btn-success"disabled>Submit Form</button>
+        </form>
+    </div>
+</div>
+<script>
+    const videoElement = document.getElementById('webcam');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const videoFileInput = document.getElementById('videoFileInput');
+
+    let mediaRecorder;
+    let recordedChunks = [];
+    let stream;
+
+    startBtn.addEventListener('click', async () => {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        videoElement.srcObject = stream;
+
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) recordedChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+        const videoBlob = new Blob(recordedChunks, { type: 'video/webm' });
+
+        const videoFile = new File([videoBlob], 'webcam-recording.webm', {
+            type: 'video/webm',
+            lastModified: Date.now()
+        });
+
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(videoFile);
+        videoFileInput.files = dataTransfer.files;
+
+        submitBtn.disabled = false;
+        stream.getTracks().forEach(track => track.stop());
+        };
+
+        mediaRecorder.start();
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        submitBtn.disabled = true;
+    } catch (err) {
+        console.error("Camera error:", err);
+        alert("Could not access camera.");
+    }
+    });
+
+    stopBtn.addEventListener('click', () => {
+    mediaRecorder.stop();
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    });
+
+</script>
+{% endblock %}
