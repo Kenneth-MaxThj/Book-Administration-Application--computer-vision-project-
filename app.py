@@ -218,7 +218,7 @@ def searchORB():
 
             return redirect('/')
 
-    return render_template('search.html')
+    return render_template('searchOrb.html')
 
 @app.route('/delete/<int:id>')
 def delete(id):
