@@ -5,3 +5,5 @@ flask-sqlalchemy
 pytesseract
 gunicorn
 sqlalchemy-libsql
+vercel-blob
+python-dotenv

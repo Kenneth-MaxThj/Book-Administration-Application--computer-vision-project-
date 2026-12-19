@@ -3,10 +3,9 @@ import os
 import numpy as np
 from collections import Counter
 
-def processVideo(path):
+def processVideo(path, library_images):
     MIN_MATCHES = 20
     start = os.times()
-    library_path = 'static/uploads'
     sift = cv2.SIFT.create()
 
     index_params = dict(
@@ -25,9 +24,7 @@ def processVideo(path):
 
     library_descriptors = []
 
-    for filename in os.listdir(library_path):
-        filepath = os.path.join(library_path, filename)
-
+    for book_url, filepath in library_images:
         img = cv2.imread(filepath)
 
         if img is None:
@@ -39,7 +36,7 @@ def processVideo(path):
 
         if desc_sift2 is not None:
             library_descriptors.append(
-                (filename, kp_sift2, desc_sift2)
+                (book_url, kp_sift2, desc_sift2)
             )
 
     cap = cv2.VideoCapture(path)
